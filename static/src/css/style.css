@@ -16,6 +16,13 @@
     min-height: unset !important;
 }
 
+/* Odoo 20 : le lien d'un many2one prend toute la cellule (classe w-100) et ouvre la fiche
+   au lieu d'éditer la ligne ; lien limité à son texte, clic à côté = édition de la ligne */
+.o_list_renderer .o_data_row:not(.o_selected_row) .o_list_many2one a.o_form_uri {
+    width: auto !important;
+    max-width: 100%;
+}
+
 /* Ajustement des boutons dans les listes */
 .o_list_renderer .o_list_table tbody tr td button {
     padding-top: 0 !important;

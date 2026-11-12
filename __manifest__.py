@@ -12,8 +12,12 @@ InfoSaône - Module Odoo 20 kMyMoney
     'website'    : 'http://www.infosaone.com',
     'depends'    : [
         'base',
+
+        # Menus masqués (views/menu.xml)
+        'mail',                         # Discussion
     ],
     'data' : [
+        'security/res.groups.xml',
         'security/ir.access.csv',
         'views/res_company_view.xml',
         'views/is_kmymoney_view.xml',

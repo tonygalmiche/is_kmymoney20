@@ -34,6 +34,10 @@
     <menuitem id="is_societe_menu"          name="Sociétés"    parent="is_suivi_sante_top_menu"  action="base.action_res_company_form" sequence="20"/>
 
 
+    <!-- Menus non utilisés, réservés au groupe vide « Afficher les menus non utilisés » -->
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('is_afficher_menus_non_utilises_group')])]"/>
+    </record>
 
 
 

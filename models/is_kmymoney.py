@@ -375,7 +375,8 @@ class kmn_account_move(models.Model):
     def _set_last_post_date(self,vals):
         context = self.env.context
         if "post_date" in vals and "active_id" in context:
-            account = self.env['kmn.accounts'].browse(context["active_id"])
+            # sudo : date de saisie mémorisée sur le compte, même pour API Claude (comptes en lecture seule)
+            account = self.env['kmn.accounts'].sudo().browse(context["active_id"])
             account.last_post_date=vals["post_date"]
 
 

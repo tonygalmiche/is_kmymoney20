@@ -11,3 +11,4 @@ api_claude_kmn_account_move,API Claude : opérations en création et lecture,kmn
 api_claude_kmn_account_move_write,API Claude : modification et suppression des opérations créées le jour même,kmn.account.move,group_api_claude,ud,"[('create_date', '>=', time.strftime('%Y-%m-%d 00:00:00'))]"
 api_claude_kmn_accounts,API Claude : comptes en lecture,kmn.accounts,group_api_claude,r,
 api_claude_kmn_account_type,API Claude : types de compte en lecture,kmn.account.type,group_api_claude,r,
+restriction_res_partner,Tiers en lecture seule sans le droit Contact Création,res.partner,,cud,"[(1, '=', 1)] if user.has_group('base.group_partner_manager') else [(0, '=', 1)]"

@@ -23,7 +23,7 @@
 
 
     <!-- Suivi santé -->
-    <menuitem id="is_suivi_sante_top_menu"  name="Suivi santé" sequence="20"/>
+    <menuitem id="is_suivi_sante_top_menu"  name="Suivi santé" sequence="20" groups="base.group_system"/>
     <menuitem id="is_suivi_sante_main_menu" name="Suivi santé" parent="is_suivi_sante_top_menu"  sequence="10"/>
     <menuitem id="is_suivi_sante_menu"      name="Suivi santé" parent="is_suivi_sante_main_menu" action="is_suivi_sante_action" sequence="10"/>
     <menuitem id="is_suivi_poids_menu"      name="Suivi poids" parent="is_suivi_sante_main_menu" action="is_suivi_poids_action" sequence="20"/>

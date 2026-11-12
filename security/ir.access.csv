@@ -1,13 +1,13 @@
 id,name,model_id,group_id/id,operation,domain
-access_kmn_account_type,access_kmn_account_type,kmn.account.type,base.group_user,crud,
-access_kmn_accounts,access_kmn_accounts,kmn.accounts,base.group_user,crud,
-access_kmn_account_move,access_kmn_account_move,kmn.account.move,base.group_user,crud,
-access_is_kmymoney_report,access_is_kmymoney_report,is.kmymoney.report,base.group_user,r,
-access_kmn_solde_par_mois_report,access_kmn_solde_par_mois_report,kmn.solde.par.mois.report,base.group_user,r,
-access_kmn_solde_par_an_report,access_kmn_solde_par_an_report,kmn.solde.par.an.report,base.group_user,r,
-access_kmn_solde_par_operation_report,access_kmn_solde_par_operation_report,kmn.solde.par.operation.report,base.group_user,r,
-access_is_suivi_sante,access_is_suivi_sante,is.suivi.sante,base.group_user,crud,
-api_claude_kmn_account_move,API Claude : opérations en création et lecture seulement,kmn.account.move,,ud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
-api_claude_kmn_accounts,API Claude : comptes en lecture seule,kmn.accounts,,cud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
-api_claude_kmn_account_type,API Claude : types de compte en lecture seule,kmn.account.type,,cud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
-api_claude_is_suivi_sante,API Claude : pas d'accès au suivi santé,is.suivi.sante,,crud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
+access_kmn_account_type,access_kmn_account_type,kmn.account.type,base.group_system,crud,
+access_kmn_accounts,access_kmn_accounts,kmn.accounts,base.group_system,crud,
+access_kmn_account_move,access_kmn_account_move,kmn.account.move,base.group_system,crud,
+access_is_kmymoney_report,access_is_kmymoney_report,is.kmymoney.report,base.group_system,r,
+access_kmn_solde_par_mois_report,access_kmn_solde_par_mois_report,kmn.solde.par.mois.report,base.group_system,r,
+access_kmn_solde_par_an_report,access_kmn_solde_par_an_report,kmn.solde.par.an.report,base.group_system,r,
+access_kmn_solde_par_operation_report,access_kmn_solde_par_operation_report,kmn.solde.par.operation.report,base.group_system,r,
+access_is_suivi_sante,access_is_suivi_sante,is.suivi.sante,base.group_system,crud,
+api_claude_kmn_account_move,API Claude : opérations en création et lecture,kmn.account.move,group_api_claude,cr,
+api_claude_kmn_account_move_write,API Claude : modification et suppression des opérations créées le jour même,kmn.account.move,group_api_claude,ud,"[('create_date', '>=', time.strftime('%Y-%m-%d 00:00:00'))]"
+api_claude_kmn_accounts,API Claude : comptes en lecture,kmn.accounts,group_api_claude,r,
+api_claude_kmn_account_type,API Claude : types de compte en lecture,kmn.account.type,group_api_claude,r,

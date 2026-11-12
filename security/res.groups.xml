@@ -25,7 +25,7 @@
     </record>
 
     <!-- Utilisateur technique de Claude (clé API) : Utilisateur interne + ce groupe ;
-         seule la création des opérations (kmn.account.move) est permise, restrictions dans ir.access.csv -->
+         création et lecture des opérations (kmn.account.move), lecture des comptes, droits dans ir.access.csv -->
     <record id="group_api_claude" model="res.groups">
         <field name="name">API Claude</field>
         <field name="privilege_id" ref="privilege_api_claude"/>

@@ -17,4 +17,19 @@
         <field name="name">Afficher les menus non utilisés</field>
         <field name="privilege_id" ref="privilege_afficher_menus_non_utilises"/>
     </record>
+
+    <record model="res.groups.privilege" id="privilege_api_claude">
+        <field name="name">API Claude</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="module_is_kmymoney"/>
+    </record>
+
+    <!-- Utilisateur technique de Claude (clé API) : Utilisateur interne + ce groupe ;
+         seule la création des opérations (kmn.account.move) est permise, restrictions dans ir.access.csv -->
+    <record id="group_api_claude" model="res.groups">
+        <field name="name">API Claude</field>
+        <field name="privilege_id" ref="privilege_api_claude"/>
+        <!-- Clé API jusqu'à 1 an (90 jours pour Utilisateur interne) -->
+        <field name="api_key_duration">365</field>
+    </record>
 </odoo>

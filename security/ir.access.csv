@@ -7,3 +7,7 @@ access_kmn_solde_par_mois_report,access_kmn_solde_par_mois_report,kmn.solde.par.
 access_kmn_solde_par_an_report,access_kmn_solde_par_an_report,kmn.solde.par.an.report,base.group_user,r,
 access_kmn_solde_par_operation_report,access_kmn_solde_par_operation_report,kmn.solde.par.operation.report,base.group_user,r,
 access_is_suivi_sante,access_is_suivi_sante,is.suivi.sante,base.group_user,crud,
+api_claude_kmn_account_move,API Claude : opérations en création et lecture seulement,kmn.account.move,,ud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
+api_claude_kmn_accounts,API Claude : comptes en lecture seule,kmn.accounts,,cud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
+api_claude_kmn_account_type,API Claude : types de compte en lecture seule,kmn.account.type,,cud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"
+api_claude_is_suivi_sante,API Claude : pas d'accès au suivi santé,is.suivi.sante,,crud,"[(0, '=', 1)] if user.has_group('is_kmymoney20.group_api_claude') else [(1, '=', 1)]"

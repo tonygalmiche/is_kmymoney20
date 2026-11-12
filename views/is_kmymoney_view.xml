@@ -233,7 +233,7 @@
                 <filter string="Validé"    name="state_valide"      domain="[('state','=','valide')]"/>
                 <separator/>
                 <!-- Opérations importées par Claude à reclasser : tiers et compte Divers, libellé banque dans la note -->
-                <filter string="À classer" name="a_classer"         domain="[('memo','=like','À classer : %')]"/>
+                <filter string="À classer" name="a_classer"         domain="[('memo','=like','À classer : %'),('state','=','brouillon')]"/>
            </search>
         </field>
     </record>

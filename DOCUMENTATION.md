@@ -55,6 +55,17 @@ Ce module permet de gérer les comptes bancaires et les opérations financières
 - `kmn.solde.par.an.report` : solde par an et par compte
 - `kmn.solde.par.operation.report` : solde par opération et par compte
 
+### Impôt sur le revenu (menu kMyMoney / Impôt)
+
+Cahier des charges : `Documentation/Maison/kmymoney-impot-cdc.md`.
+
+- `is.impot.declaration` : fiche d'une année de revenus (barème, PER, calcul) ; bouton « Dupliquer pour l'année suivante »
+- `is.impot.document` : check-list des documents
+- `is.impot.case` : cases de la déclaration ; le calcul utilise le rôle, jamais le n° de case
+- `is.impot.case.detail` : détail d'une case (dons, souscriptions, Pinel…)
+- `is.impot.bien`, `is.impot.ligne.2044` : 2044 par bien
+- `is.impot.tranche` : tranches du barème
+
 ## Fonctionnalités principales
 
 - Gestion des types de comptes

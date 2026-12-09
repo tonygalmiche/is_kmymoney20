@@ -23,6 +23,7 @@ InfoSaône - Module Odoo 20 kMyMoney
         'views/is_kmymoney_view.xml',
         'views/is_kmymoney_report_view.xml',
         'views/is_suivi_sante_view.xml',
+        'views/is_impot_view.xml',
         'report/solde_par_mois_report.xml',
         'report/solde_par_an_report.xml',
         'report/solde_par_operation_report.xml',

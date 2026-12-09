@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- is.impot.declaration -->
+    <record id="is_impot_declaration_view_list" model="ir.ui.view">
+        <field name="name">is.impot.declaration.view.list</field>
+        <field name="model">is.impot.declaration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="state" widget="badge" decoration-info="state == 'brouillon'" decoration-warning="state == 'declaree'" decoration-success="state == 'avis'"/>
+                <field name="nb_parts"            optional="show"/>
+                <field name="revenu_brut_global"  optional="show"/>
+                <field name="deduction_per"       optional="show"/>
+                <field name="revenu_imposable"    optional="show"/>
+                <field name="impot_brut"          optional="show"/>
+                <field name="reductions_imputees" optional="show"/>
+                <field name="credits"             optional="hide"/>
+                <field name="impot_net"/>
+                <field name="taux_marginal"       optional="show"/>
+                <field name="taux_moyen"          optional="show"/>
+                <field name="impot_avis"          optional="show"/>
+                <field name="ecart_avis"          optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="is_impot_declaration_view_form" model="ir.ui.view">
+        <field name="name">is.impot.declaration.view.form</field>
+        <field name="model">is.impot.declaration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_dupliquer_annee_suivante" type="object" string="Dupliquer pour l'année suivante" confirm="Créer la fiche de l'année suivante à partir de celle-ci ?"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="annee" options="{'enable_formatting': false}"/>
+                            <field name="nb_parts"/>
+                            <field name="nb_parts_base"/>
+                        </group>
+                        <group>
+                            <field name="impot_net"/>
+                            <field name="taux_marginal"/>
+                            <field name="nb_documents_a_faire" decoration-danger="nb_documents_a_faire > 0"/>
+                            <field name="nb_cases_a_saisir"    decoration-danger="nb_cases_a_saisir > 0"/>
+                            <field name="nb_alertes"           decoration-danger="nb_alertes > 0"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Documents" name="documents">
+                            <field name="document_ids">
+                                <list editable="bottom"
+                                    decoration-danger="state == 'a_faire'"
+                                    decoration-warning="state == 'recu'"
+                                    decoration-success="state == 'fait'"
+                                    decoration-muted="state == 'ras'">
+                                    <field name="sequence"       widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="organisme"      optional="show"/>
+                                    <field name="state"/>
+                                    <field name="date"           optional="show"/>
+                                    <field name="url"            optional="show" widget="url"/>
+                                    <field name="identifiant"    optional="show"/>
+                                    <field name="case_ids"       optional="show" widget="many2many_tags" domain="[('declaration_id', '=', parent.id)]"/>
+                                    <field name="ligne_2044_ids" optional="hide" widget="many2many_tags" domain="[('declaration_id', '=', parent.id)]"/>
+                                    <field name="attachment_ids" optional="show" widget="many2many_binary"/>
+                                    <field name="commentaire"    optional="show"/>
+                                    <field name="alerte"         decoration-danger="alerte"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cases" name="cases">
+                            <field name="case_ids">
+                                <list editable="bottom" decoration-muted="role == 'information'">
+                                    <field name="sequence"       widget="handle"/>
+                                    <field name="rubrique"/>
+                                    <field name="case"/>
+                                    <field name="name"/>
+                                    <field name="declarant"/>
+                                    <field name="role"/>
+                                    <field name="nb_detail"      column_invisible="1"/>
+                                    <field name="montant"        sum="Total" readonly="nb_detail or role in ('foncier', 'deficit_foncier')"/>
+                                    <button name="action_ouvrir_case" type="object" icon="zoom_in" title="Détail de la case"/>
+                                    <field name="montant_n1"     optional="show"/>
+                                    <field name="taux"           optional="show"/>
+                                    <field name="plafond"        optional="hide"/>
+                                    <field name="plafond_niches" optional="hide"/>
+                                    <field name="reduction"      optional="show"/>
+                                    <field name="origine"        optional="show"/>
+                                    <field name="document_ids"   optional="hide" widget="many2many_tags" domain="[('declaration_id', '=', parent.id)]"/>
+                                    <field name="commentaire"    optional="show"/>
+                                    <field name="saisi"          widget="boolean_toggle"/>
+                                    <field name="alerte"         decoration-danger="alerte"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="2044" name="page_2044">
+                            <field name="bien_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="adresse"/>
+                                    <field name="recettes" sum="Total"/>
+                                    <field name="frais"    sum="Total"/>
+                                    <field name="interets" sum="Total"/>
+                                    <field name="resultat" sum="Total"/>
+                                </list>
+                            </field>
+                            <field name="ligne_2044_ids">
+                                <list editable="bottom">
+                                    <field name="bien_id"/>
+                                    <field name="sequence"     widget="handle"/>
+                                    <field name="ligne"/>
+                                    <field name="name"/>
+                                    <field name="role"/>
+                                    <field name="montant"      sum="Total"/>
+                                    <field name="montant_n1"   optional="show"/>
+                                    <field name="document_ids" optional="hide" widget="many2many_tags" domain="[('declaration_id', '=', parent.id)]"/>
+                                    <field name="commentaire"  optional="show"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="resultat_2044"/>
+                                <field name="deficit_2044"/>
+                                <field name="resultat_foncier"/>
+                                <field name="deficit_imputable"/>
+                                <field name="deficit_reportable"/>
+                            </group>
+                        </page>
+                        <page string="PER" name="per">
+                            <group>
+                                <group string="Déclarant 1">
+                                    <field name="plafond_per_1"/>
+                                    <field name="versement_per_1"/>
+                                    <field name="deduction_per_1"/>
+                                    <field name="reste_per_1"/>
+                                </group>
+                                <group string="Déclarant 2">
+                                    <field name="plafond_per_2"/>
+                                    <field name="versement_per_2"/>
+                                    <field name="deduction_per_2"/>
+                                    <field name="reste_per_2"/>
+                                </group>
+                                <group string="Foyer">
+                                    <field name="per_6qr"/>
+                                    <field name="deduction_per"/>
+                                    <field name="reste_per_foyer"/>
+                                    <field name="economie_per"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Barème" name="bareme">
+                            <group>
+                                <group string="Paramètres">
+                                    <field name="plafond_demi_part"/>
+                                    <field name="decote_forfait"/>
+                                    <field name="decote_taux"/>
+                                    <field name="abattement_taux"/>
+                                    <field name="abattement_min"/>
+                                    <field name="abattement_max"/>
+                                    <field name="dividende_abattement"/>
+                                    <field name="pass_montant"/>
+                                    <field name="plafond_deficit_foncier"/>
+                                </group>
+                                <group string="Réductions">
+                                    <field name="plafond_niches"/>
+                                    <field name="don_75_plafond"/>
+                                    <field name="don_75_taux"/>
+                                    <field name="don_66_taux"/>
+                                    <field name="don_66_limite"/>
+                                </group>
+                            </group>
+                            <field name="tranche_ids">
+                                <list editable="bottom">
+                                    <field name="limite_basse"/>
+                                    <field name="limite_haute"/>
+                                    <field name="taux"/>
+                                    <field name="montant"/>
+                                    <field name="impot" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Calcul" name="calcul">
+                            <group>
+                                <group string="Revenu imposable">
+                                    <field name="salaires_net"/>
+                                    <field name="revenus_capitaux"/>
+                                    <field name="revenus_fonciers"/>
+                                    <field name="revenus_nets"/>
+                                    <field name="revenu_brut_global"/>
+                                    <field name="charges_deductibles"/>
+                                    <field name="deduction_per"/>
+                                    <field name="revenu_imposable"/>
+                                    <field name="quotient_familial"/>
+                                </group>
+                                <group string="Impôt">
+                                    <field name="impot_bareme"/>
+                                    <field name="plafonnement_qf"/>
+                                    <field name="impot_brut"/>
+                                    <field name="decote"/>
+                                    <field name="reduction_niches"/>
+                                    <field name="reduction_autres"/>
+                                    <field name="reduction_dons"/>
+                                    <field name="reductions_imputees"/>
+                                    <field name="impot_forfaitaire"/>
+                                    <field name="credits"/>
+                                    <field name="impot_net"/>
+                                    <field name="taux_marginal"/>
+                                    <field name="taux_moyen"/>
+                                </group>
+                                <group string="Avis d'impôt">
+                                    <field name="impot_avis"/>
+                                    <field name="ecart_avis"/>
+                                </group>
+                            </group>
+                            <field name="commentaire" placeholder="Commentaire"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="is_impot_declaration_view_search" model="ir.ui.view">
+        <field name="name">is.impot.declaration.view.search</field>
+        <field name="model">is.impot.declaration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="annee"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="is_impot_declaration_action" model="ir.actions.act_window">
+        <field name="name">Déclarations</field>
+        <field name="res_model">is.impot.declaration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- is.impot.case -->
+    <record id="is_impot_case_view_form" model="ir.ui.view">
+        <field name="name">is.impot.case.view.form</field>
+        <field name="model">is.impot.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="declaration_id"/>
+                            <field name="rubrique"/>
+                            <field name="case"/>
+                            <field name="name"/>
+                            <field name="declarant"/>
+                            <field name="role"/>
+                            <field name="origine"/>
+                            <field name="saisi" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="nb_detail" invisible="1"/>
+                            <field name="montant" readonly="nb_detail or role in ('foncier', 'deficit_foncier')"/>
+                            <field name="montant_n1"/>
+                            <field name="taux"/>
+                            <field name="plafond"/>
+                            <field name="plafond_niches"/>
+                            <field name="reduction"/>
+                            <field name="document_ids" widget="many2many_tags" domain="[('declaration_id', '=', declaration_id)]"/>
+                            <field name="alerte" invisible="not alerte" decoration-danger="1"/>
+                        </group>
+                    </group>
+                    <field name="detail_ids">
+                        <list editable="bottom">
+                            <field name="sequence"    widget="handle"/>
+                            <field name="name"/>
+                            <field name="document_id" domain="[('declaration_id', '=', parent.declaration_id)]"/>
+                            <field name="montant"     sum="Total"/>
+                            <field name="montant_n1"  sum="Total"/>
+                            <field name="taux"/>
+                            <field name="reduction"   sum="Total"/>
+                        </list>
+                    </field>
+                    <field name="commentaire" placeholder="Commentaire"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="is_impot_case_view_list" model="ir.ui.view">
+        <field name="name">is.impot.case.view.list</field>
+        <field name="model">is.impot.case</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="role == 'information'">
+                <field name="declaration_id"/>
+                <field name="rubrique"/>
+                <field name="case"/>
+                <field name="name"/>
+                <field name="declarant"/>
+                <field name="role"/>
+                <field name="nb_detail"   column_invisible="1"/>
+                <field name="montant"     sum="Total" readonly="nb_detail or role in ('foncier', 'deficit_foncier')"/>
+                <button name="action_ouvrir_case" type="object" icon="zoom_in" title="Détail de la case"/>
+                <field name="montant_n1"  optional="show"/>
+                <field name="reduction"   optional="show"/>
+                <field name="origine"     optional="show"/>
+                <field name="commentaire" optional="show"/>
+                <field name="saisi"       widget="boolean_toggle"/>
+                <field name="alerte"      decoration-danger="alerte"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="is_impot_case_view_search" model="ir.ui.view">
+        <field name="name">is.impot.case.view.search</field>
+        <field name="model">is.impot.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="case"/>
+                <field name="name"/>
+                <field name="declaration_id"/>
+                <filter name="reste_a_saisir" string="Reste à saisir" domain="[('saisi', '=', False), ('montant', '!=', 0)]"/>
+                <filter name="a_saisir"       string="À saisir"       domain="[('origine', '=', 'a_saisir')]"/>
+                <separator/>
+                <filter name="group_declaration" string="Déclaration" context="{'group_by': 'declaration_id'}"/>
+                <filter name="group_rubrique"    string="Rubrique"    context="{'group_by': 'rubrique'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="is_impot_case_action" model="ir.actions.act_window">
+        <field name="name">Cases</field>
+        <field name="res_model">is.impot.case</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_reste_a_saisir': 1, 'search_default_group_declaration': 1, 'search_default_group_rubrique': 1}</field>
+    </record>
+
+
+    <!-- is.impot.document -->
+    <record id="is_impot_document_view_list" model="ir.ui.view">
+        <field name="name">is.impot.document.view.list</field>
+        <field name="model">is.impot.document</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"
+                decoration-danger="state == 'a_faire'"
+                decoration-warning="state == 'recu'"
+                decoration-success="state == 'fait'"
+                decoration-muted="state == 'ras'">
+                <field name="declaration_id"/>
+                <field name="sequence"       widget="handle"/>
+                <field name="name"/>
+                <field name="organisme"      optional="show"/>
+                <field name="state"/>
+                <field name="date"           optional="show"/>
+                <field name="url"            optional="show" widget="url"/>
+                <field name="identifiant"    optional="show"/>
+                <field name="case_ids"       optional="show" widget="many2many_tags" domain="[('declaration_id', '=', declaration_id)]"/>
+                <field name="attachment_ids" optional="show" widget="many2many_binary"/>
+                <field name="commentaire"    optional="show"/>
+                <field name="alerte"         decoration-danger="alerte"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="is_impot_document_view_search" model="ir.ui.view">
+        <field name="name">is.impot.document.view.search</field>
+        <field name="model">is.impot.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="organisme"/>
+                <field name="declaration_id"/>
+                <filter name="reste_a_faire" string="Reste à faire" domain="[('state', 'in', ('a_faire', 'recu'))]"/>
+                <separator/>
+                <filter name="group_declaration" string="Déclaration" context="{'group_by': 'declaration_id'}"/>
+                <filter name="group_state"       string="État"        context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="is_impot_document_action" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">is.impot.document</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_reste_a_faire': 1, 'search_default_group_declaration': 1}</field>
+    </record>
+
+</odoo>

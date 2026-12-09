@@ -21,6 +21,11 @@
 
     <menuitem  name="Solde par année et par compte" id="solde_par_annee_compte_menu" action="solde_par_annee_compte_action" parent="is_kmymoney_graph_main_menu" sequence="10"/>
 
+    <menuitem id="is_impot_main_menu"        name="Impôt" parent="kmn_menu_top" sequence="40"/>
+    <menuitem id="is_impot_declaration_menu" action="is_impot_declaration_action" parent="is_impot_main_menu" sequence="10"/>
+    <menuitem id="is_impot_document_menu"    action="is_impot_document_action"    parent="is_impot_main_menu" sequence="20"/>
+    <menuitem id="is_impot_case_menu"        action="is_impot_case_action"        parent="is_impot_main_menu" sequence="30"/>
+
 
     <!-- Suivi santé -->
     <menuitem id="is_suivi_sante_top_menu"  name="Suivi santé" sequence="20" groups="base.group_system"/>

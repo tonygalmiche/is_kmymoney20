@@ -35,6 +35,20 @@
                     <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_voir_documents"   type="object" class="oe_stat_button" icon="article">
+                            <field name="nb_documents" string="Documents" widget="statinfo"/>
+                        </button>
+                        <button name="action_voir_cases"       type="object" class="oe_stat_button" icon="checklist">
+                            <field name="nb_cases" string="Cases" widget="statinfo"/>
+                        </button>
+                        <button name="action_voir_details"     type="object" class="oe_stat_button" icon="format_list_bulleted">
+                            <field name="nb_details" string="Détails" widget="statinfo"/>
+                        </button>
+                        <button name="action_voir_lignes_2044" type="object" class="oe_stat_button" icon="home">
+                            <field name="nb_lignes_2044" string="Lignes 2044" widget="statinfo"/>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
@@ -389,6 +403,80 @@
         <field name="res_model">is.impot.document</field>
         <field name="view_mode">list</field>
         <field name="context">{'search_default_reste_a_faire': 1, 'search_default_group_declaration': 1}</field>
+    </record>
+
+
+    <!-- is.impot.case.detail -->
+    <record id="is_impot_case_detail_view_list" model="ir.ui.view">
+        <field name="name">is.impot.case.detail.view.list</field>
+        <field name="model">is.impot.case.detail</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="declaration_id" column_invisible="1"/>
+                <field name="case_id"        readonly="1"/>
+                <field name="sequence"       widget="handle"/>
+                <field name="name"/>
+                <field name="document_id"    optional="show" domain="[('declaration_id', '=', declaration_id)]"/>
+                <field name="montant"        sum="Total"/>
+                <field name="montant_n1"     sum="Total" optional="show"/>
+                <field name="taux"           optional="show"/>
+                <field name="reduction"      sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="is_impot_case_detail_view_search" model="ir.ui.view">
+        <field name="name">is.impot.case.detail.view.search</field>
+        <field name="model">is.impot.case.detail</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="document_id"/>
+                <filter name="montant_non_nul" string="Montant non nul" domain="[('montant', '!=', 0)]"/>
+                <separator/>
+                <filter name="group_case"     string="Case"     context="{'group_by': 'case_id'}"/>
+                <filter name="group_document" string="Document" context="{'group_by': 'document_id'}"/>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- is.impot.ligne.2044 -->
+    <record id="is_impot_ligne_2044_view_list" model="ir.ui.view">
+        <field name="name">is.impot.ligne.2044.view.list</field>
+        <field name="model">is.impot.ligne.2044</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="declaration_id" column_invisible="1"/>
+                <field name="bien_id"/>
+                <field name="sequence"       widget="handle"/>
+                <field name="ligne"/>
+                <field name="name"/>
+                <field name="role"/>
+                <field name="montant"        sum="Total"/>
+                <field name="montant_n1"     sum="Total" optional="show"/>
+                <field name="document_ids"   optional="hide" widget="many2many_tags" domain="[('declaration_id', '=', declaration_id)]"/>
+                <field name="commentaire"    optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="is_impot_ligne_2044_view_search" model="ir.ui.view">
+        <field name="name">is.impot.ligne.2044.view.search</field>
+        <field name="model">is.impot.ligne.2044</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ligne"/>
+                <field name="bien_id"/>
+                <filter name="montant_non_nul" string="Montant non nul" domain="[('montant', '!=', 0)]"/>
+                <separator/>
+                <filter name="group_bien"  string="Bien"  context="{'group_by': 'bien_id'}"/>
+                <filter name="group_role"  string="Rôle"  context="{'group_by': 'role'}"/>
+                <filter name="group_ligne" string="Ligne" context="{'group_by': 'ligne'}"/>
+            </search>
+        </field>
     </record>
 
 </odoo>

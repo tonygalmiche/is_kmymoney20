@@ -149,6 +149,10 @@ class IsImpotDeclaration(models.Model):
     nb_documents_a_faire = fields.Integer("Documents à faire", compute='_compute_controles')
     nb_cases_a_saisir    = fields.Integer("Cases à saisir"   , compute='_compute_controles')
     nb_alertes           = fields.Integer("Alertes"          , compute='_compute_controles')
+    nb_documents         = fields.Integer("Documents"        , compute='_compute_nb_lignes')
+    nb_cases             = fields.Integer("Cases"            , compute='_compute_nb_lignes')
+    nb_details           = fields.Integer("Détails"          , compute='_compute_nb_lignes')
+    nb_lignes_2044       = fields.Integer("Lignes 2044"      , compute='_compute_nb_lignes')
 
 
     @api.depends('annee')
@@ -359,6 +363,39 @@ class IsImpotDeclaration(models.Model):
             obj.nb_documents_a_faire = len(obj.document_ids.filtered(lambda d: d.state in ('a_faire', 'recu')))
             obj.nb_cases_a_saisir    = len(obj.case_ids.filtered(lambda c: not c.saisi and c.montant))
             obj.nb_alertes           = len(obj.document_ids.filtered('alerte')) + len(obj.case_ids.filtered('alerte'))
+
+    def _compute_nb_lignes(self):
+        Detail = self.env['is.impot.case.detail']
+        for obj in self:
+            obj.nb_documents   = len(obj.document_ids)
+            obj.nb_cases       = len(obj.case_ids)
+            obj.nb_details     = Detail.search_count([('declaration_id', '=', obj.id)])
+            obj.nb_lignes_2044 = len(obj.ligne_2044_ids)
+
+    def _action_lignes(self, model, titre, view_mode='list', context=None):
+        """Lignes d'un tableau de la fiche dans une vue liste, pour filtrer et regrouper."""
+        self.ensure_one()
+        return {
+            'type'     : 'ir.actions.act_window',
+            'name'     : "%s : %s" % (titre, self.name),
+            'res_model': model,
+            'view_mode': view_mode,
+            'domain'   : [('declaration_id', '=', self.id)],
+            'context'  : dict(context or {}, default_declaration_id=self.id),
+            'target'   : 'current',
+        }
+
+    def action_voir_documents(self):
+        return self._action_lignes('is.impot.document', "Documents")
+
+    def action_voir_cases(self):
+        return self._action_lignes('is.impot.case', "Cases", 'list,form', {'search_default_group_rubrique': 1})
+
+    def action_voir_details(self):
+        return self._action_lignes('is.impot.case.detail', "Détails des cases", context={'search_default_group_case': 1})
+
+    def action_voir_lignes_2044(self):
+        return self._action_lignes('is.impot.ligne.2044', "Lignes 2044", context={'search_default_group_bien': 1})
 
 
     def action_dupliquer_annee_suivante(self):
